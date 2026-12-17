@@ -98,12 +98,43 @@ Le plus pratique pour programmer en MicroPython une carte Pi Pico W avec Visual 
 
 - Explorer Board de JOY-IT pour Raspberry PI Pico
     - [Manuel du propriétaire de la carte Explorer JOY-it RB-P-XPLR](https://fr.manuals.plus/joy-it/rb-p-xplr-explorer-board-manual#raspberry-pi-pico){target=_blank};
+    -[RB-P-XPLR-SET_Manual-FR](https://joy-it.net/files/files/Produkte/RB-P-XPLR-SET/RB-P-XPLR-SET_Manual-FR_2024-04-15.pdf){target=_blank};
     - [Gotronic](https://www.gotronic.fr/art-platine-pico-explorer-p-xplr-38211.htm){target=_blank}, [Lextronic](https://www.lextronic.fr/carte-explorer-board-pour-pi-pico-77410.html){target=_blank}, [Kubbi](https://www.kubii.com/fr/malettes-plateformes-d-experimentation/4365-explorer-board-pour-raspberry-pi-pico-4250236825878.html){target=_blank};
+- [https://www.gotronic.fr/art-module-robo-pico-37697.htm](https://www.gotronic.fr/art-module-robo-pico-37697.htm){target=_blank} [https://github.com/CytronTechnologies/Cytron-ROBO-PICO/tree/main/Getting_Started_Guide/MicroPython](https://github.com/CytronTechnologies/Cytron-ROBO-PICO/tree/main/Getting_Started_Guide/MicroPython){target=_blank} [https://www.cytron.io/tutorial/get-started-robo-pico-circuitpython-setting-up-robo-pico](https://www.cytron.io/tutorial/get-started-robo-pico-circuitpython-setting-up-robo-pico){target=_blank}  [https://www.gotronic.fr/art-platine-maker-pi-pico-base-33524.htm](https://www.gotronic.fr/art-platine-maker-pi-pico-base-33524.htm){target=_blank} 
+
 
 - [Pico2 Explorer - Découverte et exploration de l'électronique avec MicroPython](https://wiki.mchobby.be/index.php?title=Pico-2-Explorer-FR){target=_blank} ; 
 
 
 ## Exemples d'applications
+
+### Buzzer
+
+Un buzzer produit un signal sonore, semblable à un haut-parleur. Cependant, contrairement à un haut-parleur, il n'est adapté qu'à une plage de fréquences limitée et ne produit donc pas un bon son pour la reproduction de la musique ou de la parole. Cependant, il est idéal pour générer des tonalités d’avertissement fortes sous forme de bips. Chaque fois qu'un appareil électrique génère une tonalité d'avertissement, il s'agit presque toujours d'un signal sonore. Par exempleample, dans les réveils, les détecteurs de fumée ou encore le rappel de ceinture de sécurité dans les voitures.
+
+Le buzzer est connecté à la broche GPIO GP27.
+
+```python
+from machine import Pin, PWM
+from utime import sleep
+
+buzzerPin = Pin(27)
+buzzer = PWM(buzzerPin)
+
+while True:
+    # Activate buzzer for 1 sec
+    buzzer.freq(1000)
+    buzzer.duty_u16(1000)
+    sleep(1)
+    buzzer.duty_u16(0)
+    sleep(1)
+```
+
+### LED RGB
+
+Les LED RVB sont un type de diode électroluminescente qui combine le rouge, le vert et le bleu pour produire une variété de couleurs. Tout comme un buzzer ne produit que des tonalités simples, les LED RVB ne peuvent pas afficher des images complexes, mais elles sont excellentes pour mélanger et varier les couleurs. L'intensité de chaque LED d'une unité RVB peut varier pour produire différentes teintes, des pastels doux aux couleurs vives et saturées. Cela les rend idéaux pour l'éclairage d'ambiance, l'éclairage décoratif et dans les applications où des signaux visuels sont requis, comme dans les configurations de jeux ou comme indicateurs d'état dans les appareils électroniques. Leur polyvalence et leur efficacité énergétique en ont fait un choix populaire dans les systèmes d'éclairage modernes, même si, comme le buzzer, leur simplicité de fonctionnement signifie qu'ils ne peuvent pas créer d'images ou de motifs complexes sans unités de contrôle supplémentaires.
+
+Les LED GPIO sont connectées à la broche GPIO GP1
 
 ### Capteur d'humidité et de température de l'air DHTXX
 
@@ -151,6 +182,26 @@ while True:
 #### Activité possible
 
 Modifier le code pour remplacer le DHT22 par un DHT11 connecté à la broche GPIO GP0 et faire l'essai sur une [Explorer Board JOY-IT]...
+
+
+### Écran TFT
+
+
+L'écran à cristaux liquides (LCD TFT) d'environ 65 000 couleurs et d'une diagonale de 1,8 pouce a une résolution de 128×160 pixels et peut être contrôlé via SPI.
+Il convient à l'affichage de graphiques et d'images colorés. Les lettres et autres caractères sont affichés sous forme de graphiques composés de nombreux points individuels.
+
+Le TFT est connecté aux broches GPIO GP17 (CS), GP3 (DC), GP6 (RES) et GP2 (BL).
+
+#### Exemple de code
+
+```python
+
+
+
+```
+
+- [https://electroniqueamateur.blogspot.com/2021/05/ecran-couleur-spi-st7735-et-raspberry.html](https://electroniqueamateur.blogspot.com/2021/05/ecran-couleur-spi-st7735-et-raspberry.html)
+- [https://github.com/stechiez/raspberrypi-pico/tree/main/pico_st7735/st7735](https://github.com/stechiez/raspberrypi-pico/tree/main/pico_st7735/st7735) [https://youtu.be/9rDXPcwuXLA?si=eylZ8Rjc1O7VMQc3](https://youtu.be/9rDXPcwuXLA?si=eylZ8Rjc1O7VMQc3)
 
 ## Ressources
 
